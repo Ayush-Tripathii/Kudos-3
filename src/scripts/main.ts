@@ -327,6 +327,56 @@ function initStatus() {
   txt.textContent = 'Closed now · see you tomorrow';
 }
 
+/* ---------- 9 · story: sticky image follows the chapter in the reading line ---------- */
+function initStory() {
+  const chaps = $$('[data-chap]');
+  const figs = $$('[data-story-fig]');
+  if (!chaps.length) return;
+  let current = 0;
+  const activate = (i: number) => {
+    if (i === current) return;
+    current = i;
+    chaps.forEach((c, j) => c.classList.toggle('is-active', i === j));
+    figs.forEach((f, j) => f.classList.toggle('is-active', i === j));
+  };
+  // a thin band across the middle of the viewport: whichever chapter crosses it is "now"
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) activate(chaps.indexOf(e.target as HTMLElement)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  chaps.forEach((c) => io.observe(c));
+}
+
+/* ---------- 11 · menu board: framed dish photo trails the cursor ---------- */
+function initBoard() {
+  const board = $('[data-board]');
+  const cursor = $('[data-board-cursor]');
+  if (!board || !cursor || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const list = $('.board__list', board)!;
+  const figs = $$('[data-board-fig]', board);
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, placed = false;
+  const step = () => {
+    const k = RM ? 1 : 0.18;
+    x += (tx - x) * k;
+    y += (ty - y) * k;
+    cursor.style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+  };
+  list.addEventListener('pointermove', (e) => {
+    const r = board.getBoundingClientRect();
+    tx = e.clientX - r.left;
+    ty = e.clientY - r.top;
+    if (!placed) { x = tx; y = ty; placed = true; }
+    if (!raf) raf = requestAnimationFrame(step);
+  });
+  $$('[data-dish]', board).forEach((row, i) => {
+    row.addEventListener('pointerenter', () => {
+      figs.forEach((f, j) => f.classList.toggle('is-active', i === j));
+      board.classList.add('is-hovering');
+    });
+  });
+  list.addEventListener('pointerleave', () => { board.classList.remove('is-hovering'); placed = false; });
+}
+
 /* ---------- boot ---------- */
 // critical: reveals + header chrome run immediately
 prepScramble();
@@ -342,6 +392,8 @@ idle(() => {
   initRail();
   initTicker();
   initPillars();
+  initStory();
+  initBoard();
   initLightbox();
   initForm();
   initSheet();

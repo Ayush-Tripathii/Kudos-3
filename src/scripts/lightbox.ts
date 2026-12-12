@@ -9,7 +9,7 @@ export function initLightbox() {
   const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
   const code = dlg.querySelector<HTMLElement>('[data-lb-code]')!;
   const text = dlg.querySelector<HTMLElement>('[data-lb-text]')!;
-  const meta: Record<string, { alt: string; cap: string }> = JSON.parse(document.getElementById('lb-data')?.textContent || '{}');
+  const meta: Record<string, { alt: string; cap: string; crops?: Record<string, number[]> }> = JSON.parse(document.getElementById('lb-data')?.textContent || '{}');
   const RM = document.documentElement.classList.contains('rm');
 
   let group: HTMLElement[] = [];
@@ -19,8 +19,9 @@ export function initLightbox() {
   const render = (btn: HTMLElement) => {
     const name = btn.dataset.lightboxOpen!;
     const crop = btn.dataset.lightboxCrop || '3x2';
-    const ws = WIDTHS[crop];
+    const ws = meta[name]?.crops?.[crop] ?? WIDTHS[crop];
     const fb = ws.filter((w) => w <= 1600);
+    const fallbackW = fb.includes(1024) ? 1024 : fb[fb.length - 1];
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const set = (f: string, list: number[]) => list.map((w) => `${base}/img/${name}-${crop}-${w}.${f} ${w}w`).join(', ');
     pic.querySelectorAll('source').forEach((s) => s.remove());
@@ -31,10 +32,10 @@ export function initLightbox() {
       pic.insertBefore(s, img);
     }
     const [rw, rh] = RATIO[crop];
-    img.width = 1600; img.height = Math.round((1600 * rh) / rw);
+    img.width = fallbackW; img.height = Math.round((fallbackW * rh) / rw);
     img.sizes = sizes;
     img.srcset = set('jpg', fb);
-    img.src = `${base}/img/${name}-${crop}-1024.jpg`;
+    img.src = `${base}/img/${name}-${crop}-${fallbackW}.jpg`;
     img.alt = meta[name]?.alt || '';
     const i = group.indexOf(btn);
     code.textContent = group.length > 1 ? `${String(i + 1).padStart(2, '0')} / ${String(group.length).padStart(2, '0')}` : 'Kudos';

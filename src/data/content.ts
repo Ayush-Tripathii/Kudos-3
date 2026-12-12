@@ -85,34 +85,34 @@ export const HEADER_NAV = [
 
 // [brief]
 export const PILLARS = [
-  { num: '01', title: 'The Right Taste', line: 'Flavour is non-negotiable.', img: 'kudos-dish-laal-maas-close' },
-  { num: '02', title: 'The Right Presentation', line: 'Food should look as good as it tastes.', img: 'kudos-dish-beetroot-tikki' },
-  { num: '03', title: 'The Right Ingredients', line: 'Quality starts long before the kitchen.', img: 'kudos-dish-pasta-barbesca-fork' },
-  { num: '04', title: 'The Right Hygiene', line: 'Not a feature. A responsibility.', img: 'kudos-dish-sham-savera' },
-  { num: '05', title: 'The Right Hospitality', line: 'A guest should never feel like a transaction.', img: 'kudos-dish-fried-egg-curry' },
+  { num: '01', title: 'The Right Taste', line: 'Flavour is non-negotiable.', img: 'kudos-dish-laal-maas-close', dish: 'Laal Maas' },
+  { num: '02', title: 'The Right Presentation', line: 'Food should look as good as it tastes.', img: 'kudos-dish-beetroot-tikki', dish: 'Beetroot Tikki' },
+  { num: '03', title: 'The Right Ingredients', line: 'Quality starts long before the kitchen.', img: 'kudos-dish-pasta-barbesca-fork', dish: 'Pasta Barbesca' },
+  { num: '04', title: 'The Right Hygiene', line: 'Not a feature. A responsibility.', img: 'kudos-dish-sham-savera', dish: 'Sham Savera' },
+  { num: '05', title: 'The Right Hospitality', line: 'A guest should never feel like a transaction.', img: 'kudos-dish-fried-egg-curry', dish: 'Fried Egg Curry' },
 ];
 
 // [draft] — chapter bodies built only from facts in the brief
 export const CHAPTERS = [
   {
     num: '01', title: 'The Takeover', img: 'kudos-terrace-dining-dusk', crop: '4x5', arch: true,
-    body: 'The restaurant was struggling when it changed hands. The easy move was to shut it, change the name and relaunch with a fanfare. We kept the name, kept the doors open, and got to work.',
+    body: "We took over a restaurant that was struggling. The obvious move was to shut it down and relaunch under a shiny new name. We didn't. We kept the doors open and got to work.",
   },
   {
     num: '02', title: 'The People', img: 'kudos-terrace-hill-view', crop: '4x5', arch: true,
-    body: 'People first. Chefs, captains, service professionals — the team that turns up every night is the restaurant. So that is where the rebuild began.',
+    body: 'People first. Chefs, captains, service professionals — the team was rebuilt before anything else, because a restaurant is only ever as good as the people running it.',
   },
   {
     num: '03', title: 'The Kitchen', img: 'kudos-dish-tandoori-chicken', crop: '4x5', arch: false,
-    body: 'Then the kitchen. Ingredients, prep, consistency, hygiene — all of it written down as standard procedure, so the dish you loved last month tastes the same tonight.',
+    body: 'Then the kitchen. Ingredients, preparation, consistency, hygiene, SOPs — the unglamorous work that makes a plate taste the same on a quiet Tuesday as on a packed Saturday.',
   },
   {
     num: '04', title: 'The Rhythm', img: 'kudos-terrace-dining-day', crop: '4x5', arch: true,
-    body: 'Then the rhythm: how a service flows, how a table is read, how an afternoon turns into an evening. There was no overnight transformation. No dramatic announcement. No shortcut to getting things right.',
+    body: 'Evolution over disruption. Steady changes, made while guests kept coming up the stairs — until the place found a rhythm of its own.',
   },
   {
     num: '05', title: 'The Next Chapter', img: 'kudos-interior-hall-night', crop: '4x5', arch: true,
-    body: 'We chose evolution over disruption. Next up is the atmosphere itself — the music, the light, the energy of the room. Kudos is not just a restaurant that changed. It is a restaurant that continues to evolve.',
+    body: "Now we're elevating the atmosphere itself — the music, the light, the energy of the evening. Kudos is not just a restaurant that changed. It is a restaurant that continues to evolve.",
   },
 ];
 
@@ -132,33 +132,16 @@ export const MOODS = [
   },
 ];
 
-// Dish names [brief]; grouping + cuisine tags [draft]. No prices — none supplied.
-export const MENU = [
-  {
-    category: 'Small plates',
-    dishes: [
-      { name: 'Wonton', tag: 'Pan-Asian', img: 'kudos-dish-wonton' },
-      { name: 'Beetroot Tikki', tag: 'Indian', img: 'kudos-dish-beetroot-tikki' },
-      { name: 'Chicken Sheekh o Naan', tag: 'North Indian', img: 'kudos-dish-chicken-sheekh-naan' },
-    ],
-  },
-  {
-    category: 'Tandoor & Rajasthan',
-    dishes: [
-      { name: 'Tandoori Chicken', tag: 'Tandoor', img: 'kudos-dish-tandoori-chicken' },
-      { name: 'Laal Maas', tag: 'Rajasthani', img: 'kudos-dish-laal-maas' },
-      { name: 'Sham Savera', tag: 'North Indian', img: 'kudos-dish-sham-savera' },
-      { name: 'Fried Egg Curry', tag: 'Indian', img: 'kudos-dish-fried-egg-curry' },
-    ],
-  },
-  {
-    category: 'Bakes, pasta & rice',
-    dishes: [
-      { name: 'Pasta Barbesca', tag: 'Italian', img: 'kudos-dish-pasta-barbesca' },
-      { name: 'Veg Lasagna', tag: 'Italian', img: 'kudos-dish-veg-lasagna' },
-      { name: 'Mexican Rice', tag: 'Mexican', img: 'kudos-dish-mexican-rice' },
-    ],
-  },
+// Dish names [brief]; one-line descriptions + cuisine tags [draft]. No prices — none supplied.
+export const DISHES = [
+  { name: 'Laal Maas', tag: 'Rajasthani', img: 'kudos-dish-laal-maas', desc: "Rajasthan's red mutton curry. Fiery, slow-cooked, unapologetic." },
+  { name: 'Pasta Barbesca', tag: 'Italian', img: 'kudos-dish-pasta-barbesca', desc: 'Penne, red sauce, black olives, garlic bread on the side.' },
+  { name: 'Tandoori Chicken', tag: 'North Indian', img: 'kudos-dish-tandoori-chicken', desc: 'Straight from the tandoor, charred at the edges.' },
+  { name: 'Chicken Sheekh o Naan', tag: 'North Indian', img: 'kudos-dish-chicken-sheekh-naan', desc: 'Sheekh kebab wrapped in naan. Arrives smoking.' },
+  { name: 'Sham Savera', tag: 'North Indian · Veg', img: 'kudos-dish-sham-savera', desc: 'Spinach-and-paneer koftas in a silky tomato gravy.' },
+  { name: 'Veg Lasagna', tag: 'Italian · Veg', img: 'kudos-dish-veg-lasagna', desc: 'Layered, baked, and very generous with the cheese.' },
+  { name: 'Fried Egg Curry', tag: 'Indian', img: 'kudos-dish-fried-egg-curry', desc: 'Two sunny-side eggs in a spiced red gravy. Comfort, properly.' },
+  { name: 'Wonton', tag: 'Pan-Asian', img: 'kudos-dish-wonton', desc: 'Delicate parcels with a red chilli dip on the side.' },
 ];
 
 // [draft]
@@ -188,11 +171,11 @@ export const TICKER = [
 ];
 
 export const GALLERY = [
-  'kudos-terrace-palace-table', 'kudos-dish-laal-maas-close', 'kudos-bar-counter',
+  'kudos-dish-laal-maas-close', 'kudos-bar-counter',
   'kudos-terrace-sunset-palace', 'kudos-dish-wonton', 'kudos-lounge-evening-neon',
   'kudos-dish-veg-lasagna', 'kudos-terrace-night-lights', 'kudos-dish-beetroot-tikki',
-  'kudos-terrace-dining-dusk', 'kudos-lounge-stage', 'kudos-dish-tandoori-chicken',
-  'kudos-terrace-hill-view', 'kudos-dish-mexican-rice', 'kudos-interior-hall-night',
+  'kudos-terrace-dining-dusk', 'kudos-dish-tandoori-chicken',
+  'kudos-terrace-hill-view', 'kudos-dish-mexican-rice',
   'kudos-dish-sham-savera', 'kudos-lounge-bar-room', 'kudos-dish-pasta-barbesca-fork',
   'kudos-terrace-dining-day', 'kudos-dish-chicken-sheekh-naan', 'kudos-interior-dining-night',
   'kudos-dish-fried-egg-curry', 'kudos-dish-pasta-barbesca', 'kudos-dish-laal-maas',

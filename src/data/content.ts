@@ -13,7 +13,7 @@ export const ALT: Record<string, string> = {
   'kudos-terrace-dining-dusk': 'Tables laid along the open edge of the terrace at dusk, lamps on, the city spreading out below.',
   'kudos-terrace-hill-view': 'Set tables at the terrace rail, with the green hills and rooftops of Udaipur behind them.',
   'kudos-lounge-bar-room': 'The lounge floor with the bar glowing at the far end and a red table lamp in the foreground.',
-  'kudos-bar-counter': 'The Kudos bar: a lit herringbone counter, bottles racked overhead, the city through the windows.',
+  'kudos-bar-counter': 'The Kudos lounge and stage: lit KUDOS marquee with guitars, speakers, bar stools and City Palace through the windows.',
   'kudos-lounge-evening-neon': 'The lounge in the evening — bar lit amber, neon signs on, every table set.',
   'kudos-terrace-night-lights': 'Night on the terrace: tables at the rail and the lights of Udaipur scattered across the hills.',
   'kudos-interior-hall-night': 'The glass-walled dining hall at night, a lamp on every table and the city lights outside.',

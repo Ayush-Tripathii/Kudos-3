@@ -74,13 +74,14 @@ export const SECTIONS = [
   { id: 'visit', num: '11', short: 'Book' },
 ];
 
-export const HEADER_NAV = [
+export const HEADER_NAV: { href: string; label: string; external?: boolean }[] = [
   { href: '#story', label: 'Story' },
   { href: '#food', label: 'Food' },
   { href: '#bar', label: 'Bar' },
   { href: '#nights', label: 'Nights' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#visit', label: 'Visit' },
+  { href: 'https://restro-kudos.wecrescent.com/', label: 'View Menu', external: true },
 ];
 
 // [brief]

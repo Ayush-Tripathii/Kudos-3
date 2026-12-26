@@ -2185,15 +2185,15 @@ html.js:not(.rm) .mood__card:not(.is-in) {
 }
 
 .bar__a {
-  grid-column: 1 / span 8;
+  grid-column: 1 / span 10;
   grid-row: 1;
 }
 
 .bar__b {
-  grid-column: 7 / -1;
+  grid-column: 6 / -1;
   grid-row: 1;
   align-self: end;
-  margin-bottom: -48px;
+  margin-bottom: -56px;
   box-shadow: var(--shadow);
   z-index: 1;
   border: 10px solid var(--sandstone);

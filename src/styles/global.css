@@ -2187,6 +2187,7 @@ html.js:not(.rm) .mood__card:not(.is-in) {
 .bar__a {
   grid-column: 1 / span 10;
   grid-row: 1;
+  aspect-ratio: 5 / 4;
 }
 
 .bar__b {
